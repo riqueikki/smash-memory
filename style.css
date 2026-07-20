@@ -1,0 +1,305 @@
+/* ==========================================================
+   SMASH MEMORY - Jogo da Memória Super Smash Bros (fan-made)
+   ========================================================== */
+
+:root {
+  --bg-dark: #0d0b1e;
+  --bg-darker: #080613;
+  --gold: #ffcc00;
+  --gold-soft: #ffe680;
+  --red: #e62e2e;
+  --white: #f5f5f5;
+  --card-back-1: #2b1055;
+  --card-back-2: #7597de;
+  --shadow: rgba(0, 0, 0, 0.5);
+
+  --mario: #e62e2e;
+  --link: #2e8b57;
+  --pikachu: #ffd23f;
+  --fox: #d97a3d;
+  --yoshi: #4caf50;
+  --kirby: #ff9fc7;
+  --dk: #7a4a2b;
+  --samus: #f2622e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #1a1440 0%, var(--bg-dark) 45%, var(--bg-darker) 100%);
+  font-family: 'Segoe UI', Verdana, sans-serif;
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px 60px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, white, transparent),
+    radial-gradient(1px 1px at 70% 60%, white, transparent),
+    radial-gradient(2px 2px at 40% 80%, white, transparent),
+    radial-gradient(1px 1px at 90% 15%, white, transparent),
+    radial-gradient(1px 1px at 55% 45%, white, transparent);
+  background-size: 600px 600px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.game-header, .hud, main, footer, .modal {
+  position: relative;
+  z-index: 1;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.title-smash, .title-memory {
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-shadow: 3px 3px 0 var(--shadow);
+}
+
+.title-smash {
+  color: var(--red);
+  -webkit-text-stroke: 1px var(--gold);
+}
+
+.title-memory {
+  color: var(--gold);
+  margin-left: 8px;
+}
+
+.subtitle {
+  color: var(--gold-soft);
+  margin-top: 6px;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+}
+
+.hud {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 204, 0, 0.3);
+  padding: 12px 20px;
+  border-radius: 14px;
+  margin-bottom: 28px;
+  backdrop-filter: blur(4px);
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.hud-label {
+  font-size: 0.75rem;
+  color: var(--gold-soft);
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.restart-btn {
+  background: linear-gradient(180deg, var(--gold), #cc9f00);
+  color: #2b1055;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 0 #8a6a00;
+}
+
+.restart-btn:hover {
+  transform: translateY(-2px);
+}
+
+.restart-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #8a6a00;
+}
+
+.game-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 620px;
+  width: 100%;
+}
+
+.card {
+  aspect-ratio: 3 / 4;
+  perspective: 800px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card.matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card.matched .card-front {
+  box-shadow: 0 0 0 3px var(--gold), 0 0 18px rgba(255, 204, 0, 0.6);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 12px var(--shadow);
+}
+
+.card-back {
+  background:
+    linear-gradient(135deg, var(--card-back-1), var(--card-back-2));
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.card-back::after {
+  content: "★";
+  font-size: 2rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.card-front {
+  transform: rotateY(180deg);
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  padding: 8px;
+  gap: 6px;
+  color: #1a1a1a;
+}
+
+.char-img {
+  width: 68%;
+  max-width: 90px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+  image-rendering: pixelated;
+}
+
+.char-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #1a1a1a;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+/* Cores temáticas por personagem */
+.mario   { background: linear-gradient(160deg, var(--mario), #7a1414); }
+.link    { background: linear-gradient(160deg, var(--link), #163d29); }
+.pikachu { background: linear-gradient(160deg, var(--pikachu), #b58900); }
+.fox     { background: linear-gradient(160deg, var(--fox), #6b3b17); }
+.yoshi   { background: linear-gradient(160deg, var(--yoshi), #1f5c22); }
+.kirby   { background: linear-gradient(160deg, var(--kirby), #d15a91); }
+.dk      { background: linear-gradient(160deg, var(--dk), #3b2313); }
+.samus   { background: linear-gradient(160deg, var(--samus), #8a2f0e); }
+
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+footer {
+  margin-top: 34px;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: linear-gradient(160deg, #2b1055, #0d0b1e);
+  border: 2px solid var(--gold);
+  border-radius: 18px;
+  padding: 32px 40px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255, 204, 0, 0.4);
+  animation: pop 0.3s ease;
+}
+
+.modal-content h2 {
+  color: var(--gold);
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.modal-content p {
+  margin-bottom: 20px;
+  color: var(--white);
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 480px) {
+  .game-board {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .char-img { max-width: 56px; }
+  .char-name { font-size: 0.6rem; }
+  .title-smash, .title-memory { font-size: 1.8rem; }
+}

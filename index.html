@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smash Memory | Jogo da Memória Super Smash Bros</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="stars"></div>
+
+  <header class="game-header">
+    <h1><span class="title-smash">SMASH</span><span class="title-memory">MEMORY</span></h1>
+    <p class="subtitle">Encontre todos os pares dos lutadores originais!</p>
+  </header>
+
+  <section class="hud">
+    <div class="hud-item">
+      <span class="hud-label">⏱ Tempo</span>
+      <span id="timer" class="hud-value">00:00</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">🔄 Jogadas</span>
+      <span id="moves" class="hud-value">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">✅ Pares</span>
+      <span id="pairs" class="hud-value">0 / 8</span>
+    </div>
+    <button id="restart-btn" class="restart-btn">↺ Reiniciar</button>
+  </section>
+
+  <main>
+    <div id="game-board" class="game-board"></div>
+  </main>
+
+  <div id="win-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>🏆 VICTORY!</h2>
+      <p>Você venceu em <span id="final-moves"></span> jogadas e <span id="final-time"></span>!</p>
+      <button id="play-again-btn" class="restart-btn">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>Projeto educacional • Jogo da Memória temático Super Smash Bros (fan-made)</p>
+  </footer>
+
+  <script src="images-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
